@@ -1,0 +1,711 @@
+/*========== universal ==========*/
+:root {
+    --blue: blue;
+    --cyan: cyan;
+    --fff: #fff;
+    --eee: #eee;
+    --gray: gray;
+    --333: #333;
+    --000: #000;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --fff: #000;
+        --000: #fff;
+        --eee: gray;
+        --gray: #eee;
+    }
+}
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    border: none;
+    box-sizing: border-box;
+    resize: none;
+    font-family: sans-serif;
+    scrollbar-width: none;
+    color: var(--000);
+}
+
+html, body {
+    min-width: 100%;
+    min-height: 100%;
+    background-color: var(--fff);
+}
+
+main {
+    height: 100vh;
+    width: 100vw;
+    flex-wrap: wrap;
+}
+
+button:active {
+    filter: brightness(0.8);
+}
+
+a {
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    color: var(--000);
+}
+
+a:active {
+    filter: brightness(0.8);
+}
+
+th, td {
+    border: 1px solid var(--000);
+    padding: 1rem;
+}
+
+input, textarea {
+    outline: none;
+}
+
+.color_black {
+    color: black;
+}
+
+.button_never_login {
+    position: fixed;
+    top: calc(50% - 0.75rem);
+    bottom: calc(50% - 0.75rem);
+    padding: 1.5rem;
+    background: var(--cyan);
+    border-radius: 2rem;
+    color: black;
+}
+
+.page,
+.page_add,
+.page_order,
+.page_about,
+.page_help,
+.page_settings {
+    height: fit-content;
+    width: calc(100% - 6rem);
+    position: absolute;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 6rem 0;
+}
+
+main,
+.button_never_login,
+.page,
+.page_auth,
+.page_add,
+.page_about,
+.page_help,
+.page_settings,
+.menu_about,
+.menu_help,
+.menu_settings,
+.menu_logout,
+.navbar_top,
+.navbar_bottom,
+.navbar_top_menu,
+.navbar_top_profil,
+.navbar_top_panel_menu_pofil,
+.button_profil_menu_login,
+.button_profil_menu_signup,
+.navbar_bottom_home,
+.navbar_bottom_chat,
+.navbar_bottom_add,
+.navbar_bottom_order,
+.navbar_bottom_you,
+.container_login,
+.container_signup,
+.input_username_login,
+.input_password_login,
+.input_username_signup,
+.input_password_signup,
+.input_full_name_signup,
+.input_no_hp_wa_signup,
+.button_submit_login,
+.button_submit_signup,
+.container_foto_more_profil_chat,
+.foto_profil_chat,
+.container_content_chat,
+.container_column_input_chat,
+.button_sent_chat,
+.container_input_add,
+.submit_order_add,
+.container_foto_more_profil_you,
+.container_settings {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/*========== animation ==========*/
+
+/*========== back ==========*/
+.back {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 2rem;
+    width: fit-content;
+    background: transparent;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 1rem;
+    border-radius: 2rem;
+    text-decoration: none;
+    color: var(--000);
+}
+
+.button_back {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: fit-content;
+    width: fit-content;
+    background: transparent;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 0.5rem;
+    padding: 0.5rem;
+    border-radius: 2rem;
+    text-decoration: none;
+    color: var(--000);
+}
+
+/*========== menu ==========*/
+
+.menu {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    overflow: hidden;
+    position: fixed;
+    top: 0;
+    left: 0;
+    margin: 1rem;
+    height: calc(100% - 2rem);
+    width: fit-content;
+    max-width: 60%;
+    background: var(--333);
+    border-radius: 2rem;
+    padding: 2rem;
+    z-index: 100;
+    transform: translateX(-15rem);
+    transition: all 0.1s ease;
+    visibility: hidden;
+}
+
+.menu.open {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+.menu_back {
+    position: fixed;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    z-index: 99;
+    background-color: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transition: all 0.1s ease;
+    visibility: hidden;
+}
+
+.menu_back.open {
+    backdrop-filter: blur(0.5rem);
+    opacity: 1;
+    visibility: visible;
+}
+
+.menu_about,
+.menu_help,
+.menu_settings,
+.menu_logout {
+    height: fit-content;
+    width: 100%;
+    max-width: 15rem;
+    background: var(--333);
+    border-radius: 2rem;
+    justify-content: left;
+    padding: 1rem 2rem;
+    color: white;
+}
+
+.menu_logout {
+    justify-content: center;
+    position: absolute;
+    bottom: 0;
+    background-color: red;
+    width: calc(100% - 4rem);
+    margin: 2rem 2rem;
+}
+
+/*========== navbar bottom/top ==========*/
+
+.navbar_top,
+.navbar_bottom {
+    height: 4rem;
+    width: calc(100% - 2rem);
+    position: fixed;
+    background: var(--333);
+    margin: 1rem;
+    border-radius: 2rem;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.navbar_top.open,
+.navbar_bottom.open {
+    visibility: hidden;
+}
+
+.navbar_top {
+    top: 0;
+}
+
+.navbar_top_menu,
+.navbar_top_profil,
+.navbar_top_theme {
+    width: 2.5rem;
+    background: var(--cyan);
+    position: absolute;
+    border-radius: 50%;
+    margin: 1rem;
+    font-size: 1rem;
+    font-weight: bold;
+    color: white;
+    aspect-ratio: 1;
+}
+
+.navbar_top_menu {
+    left: 0;
+    background: var(--333);
+    font-size: 1.5rem;
+}
+
+.navbar_top_page_title {
+    position: absolute;
+    left: 4rem;
+    color: white;
+}
+
+.navbar_top_theme {
+    right: 3rem;
+}
+
+.navbar_top_full_name {
+    position: absolute;
+    color: white;
+    right: 3rem;
+    height: fit-content;
+    width: fit-content;
+    margin: 1rem;
+}
+
+.navbar_top_profil {
+    right: 0;
+}
+
+.navbar_top_panel_menu_pofil {
+    height: fit-content;
+    width: fit-content;
+    background: var(--333);
+    position: fixed;
+    right: 0;
+    top: 5rem;
+    border-radius: 1.5rem;
+    margin: 1rem;
+    z-index: 2;
+    flex-direction: column;
+    overflow: hidden;
+    visibility: hidden;
+}
+
+.navbar_top_panel_menu_pofil.open {
+    visibility: visible;
+}
+
+.profil_back {
+    position: fixed;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    opacity: 0;
+    z-index: 1;
+    transition: all 0.1s ease;
+    visibility: hidden;
+}
+
+.profil_back.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.button_profil_menu_login,
+.button_profil_menu_signup {
+    height: 100%;
+    width: 100%;
+    padding: 1rem;
+    border-radius: 2rem;
+    background: var(--333);
+    color: white;
+}
+
+
+
+/*bottom*/
+.navbar_bottom {
+    bottom: 0;
+    padding: 0.2rem;
+}
+
+.button_navbar_bottom_icon_home,
+.button_navbar_bottom_icon_chat,
+.button_navbar_bottom_icon_order,
+.button_navbar_bottom_icon_you {
+    padding: 0.2rem 0.5rem;
+    font-size: medium;
+    border-radius: 1rem;
+}
+
+.navbar_bottom_home,
+.navbar_bottom_chat,
+.navbar_bottom_add,
+.navbar_bottom_order,
+.navbar_bottom_you {
+    height: 100%;
+    width: 100%;
+    background: var(--333);
+    border-radius: 2rem;
+    text-align: center;
+    font-size: small;
+    color: white;
+    line-height: 1.2rem;
+    padding-top: 0.2rem;
+    margin: 0.1rem;
+}
+
+.navbar_bottom_add {
+    background: var(--eee);
+    font-size: 2rem;
+    color: black;
+}
+
+.color_text_navbar_bottom_home,
+.color_text_navbar_bottom_chat,
+.color_text_navbar_bottom_order,
+.color_text_navbar_bottom_you {
+    color: white;
+}
+
+/*========== page login/signup ==========*/
+
+.page_auth {
+    position: relative;
+}
+
+.container_login, .container_signup {
+    height: fit-content;
+    width: 100%;
+    max-width: 20rem;
+    padding: 2rem;
+    background: var(--eee);
+    flex-wrap: wrap;
+    border-radius: 2rem;
+    gap: 2rem;
+    overflow: hidden;
+    color: black;
+}
+
+.input_username_login,
+.input_password_login,
+.input_username_signup,
+.input_password_signup,
+.input_full_name_signup,
+.input_no_hp_wa_signup,
+.button_submit_login,
+.button_submit_signup {
+    height: 2rem;
+    width: 100%;
+    text-align: center;
+    border-radius: 2rem;
+    color: black;
+    background: white;
+}
+
+.button_submit_login,
+.button_submit_signup {
+    background: var(--cyan);
+}
+
+.link_login, .link_signup {
+    color: var(--blue);
+}
+
+/*========== page home ==========*/
+
+.container_home1 {
+    height: 50rem;
+    width: 100%;
+    background: var(--eee);
+    border-radius: 2rem;
+}
+
+.container_home2 {
+    height: 50rem;
+    width: 100%;
+    background: var(--eee);
+    border-radius: 2rem;
+}
+
+/*========== page chat ==========*/
+
+.container_foto_more_profil_chat {
+    height: fit-content;
+    width: 100%;
+    border-radius: 2rem;
+}
+
+.foto_profil_chat {
+    position: relative;
+    left: 0;
+    height: 4rem;
+    width: 4rem;
+    background: var(--cyan);
+    border-radius: 50%;
+    margin-right: 1rem;
+}
+
+.more_profil_chat {
+    position: relative;
+    right: 0;
+    height: 4rem;
+    width: calc(100% - 5rem);
+    border-radius: 2rem;
+    background: var(--eee);
+}
+
+.container_column_input_chat {
+    height: 4rem;
+    width: calc(100% - 2rem);
+    position: fixed;
+    left: 0;
+    bottom: 0rem;
+    margin: 1rem;
+}
+
+.out_message, .in_message {
+    height: fit-content;
+    width: fit-content;
+    max-width: 80%;
+    word-break: break-word;
+    background-color: var(--cyan);
+    display: flex;
+    justify-content: right;
+    align-self: flex-end;
+    flex-wrap: wrap;
+    white-space: pre-line;
+    border-radius: 1.5rem;
+    padding: 1rem;
+    color: black;
+}
+
+.in_message {
+    align-self: flex-start;
+    background-color: var(--eee);
+    color: var(--000);
+}
+
+.button_delete_chat {
+    position: fixed;
+    right: 0;
+    top: 0;
+    height: fit-content;
+    width: fit-content;
+    background: transparent;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 0.5rem;
+    padding: 0.5rem;
+    border-radius: 2rem;
+    color: var(--000);
+}
+
+.column_input_chat {
+    height: 100%;
+    width: calc(100% - 4.1rem);
+    position: absolute;
+    left: 0;
+    border-radius: 2rem;
+    padding: 1.5rem;
+    background-color: var(--eee);
+    text-decoration: none;
+}
+
+.column_input_chat::placeholder {
+    color: var(--000);
+}
+
+.button_sent_chat {
+    position: absolute;
+    right: 0;;
+    aspect-ratio: 1;
+    width: 4rem;
+    border-radius: 50%;
+    background: var(--cyan);
+    font-size: 1rem;
+    text-align: center;
+    font-weight: bold;
+}
+
+/*========== page add ==========*/
+
+.page_add {
+    position: relative;
+}
+
+.container_input_add {
+    height: fit-content;
+    width: 100%;
+    max-width: 50rem;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.input_add,
+.submit_order_add,
+.input_message_add {
+    height: 4rem;
+    width: 100%;
+    border-radius: 2rem;
+    padding: 2rem;
+    background: var(--eee);
+}
+
+.input_add::placeholder,
+.submit_order_add::placeholder,
+.input_message_add::placeholder {
+    color: var(--000);
+}
+
+.input_message_add {
+    height: 10rem;
+}
+
+.submit_order_add {
+    background: var(--cyan);
+    color: var(--fff);
+}
+
+/*========== page order ==========*/
+
+.page_order {
+    overflow: auto;
+}
+
+.table_order {
+    height: fit-content;
+    width: fit-content;
+    min-width: 100%;
+    position: relative;
+    top: 0;
+    left: 0;
+    border-collapse: collapse;
+    text-align: center;
+    color: var(--000);
+}
+
+/*========== page you ==========*/
+
+.container_foto_more_profil_you {
+    height: fit-content;
+    width: 100%;
+    border-radius: 2rem;
+}
+
+.container_foto_profil_you{
+    height: 4rem;
+    width: 4rem;
+    background: var(--eee);
+    border-radius: 50%;
+    margin-right: 1rem;
+}
+
+.container_more_profil_you {
+    height: 4rem;
+    width: calc(100% - 5rem);
+    background: var(--eee);
+    border-radius: 2rem;
+}
+
+.container_you1 {
+    height: 80rem;
+    width: 100%;
+    background: var(--eee);
+    border-radius: 2rem;
+}
+
+/*========== page about ==========*/
+
+.page_about {
+    padding: 4rem 0;
+}
+
+.container_content_about {
+    height: 100rem;
+    width: 100%;
+    background-color: gray;
+    border-radius: 2rem;
+    padding: 2rem;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-direction: column;
+    gap: 2rem;
+    overflow: hidden;
+}
+
+.foto_about {
+    width: 10rem;
+    border-radius: 50%;
+    aspect-ratio: 1;
+}
+
+/*========== page help ==========*/
+
+.page_help {
+    padding: 4rem 0;
+}
+
+.content_help1 {
+    height: 4rem;
+    width: 100%;
+    border-radius: 2rem;
+    background-color: gray;
+}
+
+.content_help2 {
+    height: 8rem;
+    width: 100%;
+    border-radius: 2rem;
+    background-color: gray;
+}
+
+/*========== page settings ==========*/
+
+.page_settings {
+    padding: 4rem 0;
+}
+
+.content_menu_settings {
+    height: 4rem;
+    width: 100%;
+    border-radius: 2rem;
+    background-color: gray;
+}
+
